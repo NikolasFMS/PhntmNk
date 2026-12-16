@@ -6,7 +6,7 @@
  */
 
 const CACHE_PREFIX = 'phantom-ink-assistant-cache-';
-const CACHE_NAME = `${CACHE_PREFIX}v3.0.0`;
+const CACHE_NAME = `${CACHE_PREFIX}v3.1.0`;
 const FONTS_CACHE = `${CACHE_PREFIX}fonts-v1`;
 
 const ASSETS_TO_PRECACHE = [

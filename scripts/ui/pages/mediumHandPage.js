@@ -80,13 +80,13 @@ export function renderMediumHandPage() {
 
     <div class="screen-footer hand-footer">
       <div class="hand-subtools">
-        <button type="button" class="btn btn-ghost btn-sm back-table-btn">
-          ${ICONS.chevronLeft}<span>${escapeHtml(t(lang, 'backToTableBtn'))}</span>
+        <button type="button" class="icon-btn icon-btn-sm back-table-btn" aria-label="${escapeHtml(t(lang, 'backToTableBtn'))}" title="${escapeHtml(t(lang, 'backToTableBtn'))}">
+          ${ICONS.chevronLeft}
         </button>
-        <button type="button" class="btn btn-ghost btn-sm history-btn">
+        <button type="button" class="btn btn-secondary btn-sm history-btn">
           ${ICONS.book}<span>${escapeHtml(t(lang, 'answeredHistoryBtn', { count: history.length }))}</span>
         </button>
-        <button type="button" class="btn btn-ghost btn-sm mulligan-btn" ${game.mulliganUsed[team] ? 'disabled' : ''}>
+        <button type="button" class="btn btn-secondary btn-sm mulligan-btn" ${game.mulliganUsed[team] ? 'disabled' : ''}>
           ${ICONS.refresh}<span>${escapeHtml(game.mulliganUsed[team] ? t(lang, 'mulliganUsed') : t(lang, 'mulliganBtn'))}</span>
         </button>
       </div>

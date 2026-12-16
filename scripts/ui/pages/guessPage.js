@@ -138,13 +138,15 @@ export function renderGuessPage() {
     kbdSlot.appendChild(kbd);
 
     const row = document.createElement('div');
-    row.className = guess.letters.length === 0 ? 'footer-split-equal' : 'action-stack';
+    row.className = guess.letters.length === 0 ? 'footer-split-back' : 'action-stack';
 
     if (guess.letters.length === 0) {
       const backBtn = document.createElement('button');
       backBtn.type = 'button';
-      backBtn.className = 'btn btn-ghost btn-sm';
-      backBtn.innerHTML = `${ICONS.chevronLeft}<span>${escapeHtml(t(lang, 'guessBackBtn'))}</span>`;
+      backBtn.className = 'btn btn-secondary btn-icon-sq';
+      backBtn.setAttribute('aria-label', t(lang, 'guessBackBtn'));
+      backBtn.title = t(lang, 'guessBackBtn');
+      backBtn.innerHTML = ICONS.chevronLeft;
       backBtn.addEventListener('click', () => {
         playClick();
         goToScreen('turn-hub', { direction: 'back' });
@@ -154,7 +156,7 @@ export function renderGuessPage() {
 
     const manualWinBtn = document.createElement('button');
     manualWinBtn.type = 'button';
-    manualWinBtn.className = 'btn btn-outline btn-sm';
+    manualWinBtn.className = 'btn btn-outline';
     manualWinBtn.innerHTML = `${ICONS.check}<span>${escapeHtml(t(lang, 'guessManualWinBtn'))}</span>`;
     manualWinBtn.addEventListener('click', () => {
       playClick();

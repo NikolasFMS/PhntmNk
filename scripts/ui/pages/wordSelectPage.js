@@ -42,11 +42,13 @@ export function renderWordSelectPage() {
 
   stage.innerHTML = `
     <div class="screen-header screen-header-row">
-      <div>
+      <div class="header-title-block">
         <p class="eyebrow">${escapeHtml(t(lang, 'wordSelectEyebrow'))} · ${escapeHtml(t(lang, 'wordSelectCardNum', { num: game.objectCardNumber }))}</p>
         <h1 class="page-title">${escapeHtml(t(lang, 'wordSelectTitle'))}</h1>
       </div>
-      <button type="button" class="btn btn-ghost btn-sm lock-now-btn">${ICONS.lock}<span>${escapeHtml(t(lang, 'lockNowBtn'))}</span></button>
+      <button type="button" class="icon-btn icon-btn-sm lock-now-btn" aria-label="${escapeHtml(t(lang, 'lockNowBtn'))}" title="${escapeHtml(t(lang, 'lockNowBtn'))}">
+        ${ICONS.lock}
+      </button>
     </div>
 
     <div class="screen-body word-select-body">
@@ -55,7 +57,7 @@ export function renderWordSelectPage() {
     </div>
 
     <div class="screen-footer">
-      <div class="footer-split-equal">
+      <div class="footer-split-weighted">
         <button type="button" class="btn btn-secondary change-card-btn">${ICONS.refresh}<span>${escapeHtml(t(lang, 'changeCardBtn'))}</span></button>
         <button type="button" class="btn btn-primary confirm-word-btn" ${game.secretWordNumber ? '' : 'disabled'}>${ICONS.check}<span>${escapeHtml(t(lang, 'confirmWordBtn'))}</span></button>
       </div>

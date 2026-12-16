@@ -39,18 +39,28 @@ export function renderStartPage() {
 
   stage.innerHTML = `
     <div class="screen-body start-hero-body">
-      <div class="start-seal-wrap">
-        <img
-          src="./ico/icon_x192.png"
-          alt="${escapeHtml(t(lang, 'appTitle'))}"
-          class="start-seal-img"
-          width="96"
-          height="96"
-          referrerpolicy="no-referrer"
-        />
-        <span class="start-seal-fallback" hidden>${BRAND_LOGO_SVG}</span>
+      <div class="start-seal-stage">
+        <span class="start-seal-halo" aria-hidden="true"></span>
+        <div class="start-seal-wrap">
+          <img
+            src="./ico/icon_x192.png"
+            alt="${escapeHtml(t(lang, 'appTitle'))}"
+            class="start-seal-img"
+            width="96"
+            height="96"
+            referrerpolicy="no-referrer"
+          />
+          <span class="start-seal-fallback" hidden>${BRAND_LOGO_SVG}</span>
+        </div>
       </div>
       <h1 class="hero-title">${escapeHtml(t(lang, 'startHeading'))}</h1>
+      <div class="celestial-divider" aria-hidden="true">
+        <span class="divider-sun">${ICONS.sun}</span>
+        <span class="divider-line"></span>
+        <span class="divider-eye">${ICONS.eye}</span>
+        <span class="divider-line"></span>
+        <span class="divider-moon">${ICONS.moon}</span>
+      </div>
       <p class="body-copy hero-lead">${escapeHtml(t(lang, 'startLead'))}</p>
       <p class="deck-inline-meta tabular-nums">
         ${escapeHtml(

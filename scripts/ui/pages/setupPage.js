@@ -92,10 +92,10 @@ export function renderSetupPage() {
 
     <div class="screen-footer">
       <div class="footer-split-back">
-        <button type="button" class="btn btn-secondary setup-back-btn">
-          ${ICONS.chevronLeft}<span>${escapeHtml(t(lang, 'backBtn'))}</span>
+        <button type="button" class="btn btn-secondary btn-icon-sq setup-back-btn" aria-label="${escapeHtml(t(lang, 'backBtn'))}" title="${escapeHtml(t(lang, 'backBtn'))}">
+          ${ICONS.chevronLeft}
         </button>
-        <button type="button" class="btn btn-primary setup-go-btn">
+        <button type="button" class="btn btn-primary btn-lg setup-go-btn">
           <span>${escapeHtml(t(lang, 'setupProceedBtn'))}</span>${ICONS.arrowRight}
         </button>
       </div>

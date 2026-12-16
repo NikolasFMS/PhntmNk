@@ -40,11 +40,13 @@ export function renderSpiritRevealPage() {
 
   stage.innerHTML = `
     <div class="screen-header screen-header-row">
-      <div>
+      <div class="header-title-block">
         <p class="eyebrow">${escapeHtml(t(lang, 'spiritRevealEyebrow'))}</p>
         <h1 class="page-title">${escapeHtml(t(lang, 'spiritRevealTitle'))}</h1>
       </div>
-      <button type="button" class="btn btn-ghost btn-sm lock-now-btn">${ICONS.lock}<span>${escapeHtml(t(lang, 'lockNowBtn'))}</span></button>
+      <button type="button" class="icon-btn icon-btn-sm lock-now-btn" aria-label="${escapeHtml(t(lang, 'lockNowBtn'))}" title="${escapeHtml(t(lang, 'lockNowBtn'))}">
+        ${ICONS.lock}
+      </button>
     </div>
 
     <div class="screen-body reveal-center-body">
