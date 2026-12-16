@@ -122,7 +122,11 @@ export function openSheetModal(sheet, { settingsTab = null } = {}) {
   if (settingsTab) {
     sessionUi.settingsTab = settingsTab;
   }
-  sessionUi.activeSheet = sessionUi.activeSheet === sheet && !settingsTab ? null : sheet;
+  const willClose = sessionUi.activeSheet === sheet && !settingsTab;
+  if (sheet === 'settings') {
+    sessionUi.navDirection = willClose ? 'back' : 'forward';
+  }
+  sessionUi.activeSheet = willClose ? null : sheet;
   emitChange();
 }
 
@@ -133,6 +137,9 @@ export function setSettingsTab(tab) {
 
 export function closeSheetModal() {
   if (sessionUi.activeSheet !== null) {
+    if (sessionUi.activeSheet === 'settings') {
+      sessionUi.navDirection = 'back';
+    }
     sessionUi.activeSheet = null;
     emitChange();
   }

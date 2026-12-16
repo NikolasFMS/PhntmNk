@@ -174,19 +174,17 @@ function renderSheetModal() {
   const game = getGame();
   const lang = getSettings().language;
 
-  if (!ui.activeSheet) {
+  // Settings & Rules now render full-screen inside #app-main (not as a modal sheet).
+  if (!ui.activeSheet || ui.activeSheet === 'settings') {
     root.innerHTML = '';
     root.dataset.sheet = '';
     return;
   }
 
-  let title = t(lang, 'settingsTitle');
+  let title = '';
   let contentNode = null;
 
-  if (ui.activeSheet === 'settings') {
-    title = ui.settingsTab === 'rules' ? t(lang, 'rulesTitle') : t(lang, 'settingsTitle');
-    contentNode = renderSettingsPage();
-  } else if (ui.activeSheet === 'pad' && game) {
+  if (ui.activeSheet === 'pad' && game) {
     title = t(lang, 'seancePadTitle');
     contentNode = renderSeancePad({ game, lang });
   } else if (ui.activeSheet === 'discard' && game) {
@@ -194,6 +192,7 @@ function renderSheetModal() {
     contentNode = renderOpenDiscardList(game, lang);
   } else {
     root.innerHTML = '';
+    root.dataset.sheet = '';
     return;
   }
 
@@ -317,6 +316,7 @@ function renderPeekModal() {
 }
 
 function getCurrentScreenRenderKey(game, ui) {
+  if (ui.activeSheet === 'settings') return 'settings';
   if (viewMode === 'lobby') return 'lobby';
   if (viewMode === 'setup') return 'setup';
   if (!game) return 'lobby';
@@ -334,8 +334,18 @@ function renderActivePage() {
     viewMode = 'lobby';
   }
 
+  const isFullscreenSettings = ui.activeSheet === 'settings';
+  main.classList.toggle('is-fullscreen-view', isFullscreenSettings);
+
+  const nextKey = getCurrentScreenRenderKey(game, ui);
+  const changedScreen = nextKey !== lastScreenRenderKey;
+  const prevScrollEl = !changedScreen ? main.querySelector('.screen-body') : null;
+  const savedScrollTop = prevScrollEl ? prevScrollEl.scrollTop : 0;
+
   let pageNode;
-  if (viewMode === 'lobby') {
+  if (isFullscreenSettings) {
+    pageNode = renderSettingsPage();
+  } else if (viewMode === 'lobby') {
     pageNode = renderStartPage();
   } else if (viewMode === 'setup') {
     pageNode = renderSetupPage();
@@ -378,8 +388,6 @@ function renderActivePage() {
     }
   }
 
-  const nextKey = getCurrentScreenRenderKey(game, ui);
-  const changedScreen = nextKey !== lastScreenRenderKey;
   lastScreenRenderKey = nextKey;
 
   if (changedScreen) {
@@ -390,11 +398,18 @@ function renderActivePage() {
 
   main.innerHTML = '';
   main.appendChild(pageNode);
+
+  if (savedScrollTop > 0) {
+    const nextScrollEl = main.querySelector('.screen-body');
+    if (nextScrollEl) nextScrollEl.scrollTop = savedScrollTop;
+  }
 }
 
 function syncBodyScrollLock() {
   const ui = getSessionUi();
-  const hasOverlay = Boolean(ui.activeSheet || ui.peekModalOpen);
+  const hasOverlay = Boolean(
+    (ui.activeSheet && ui.activeSheet !== 'settings') || ui.peekModalOpen
+  );
   document.body.classList.toggle('modal-open', hasOverlay);
 }
 
@@ -495,7 +510,7 @@ function bootstrap() {
   subscribePwaStatus(() => {
     renderOfflineBar();
     renderSheetModal();
-    if (viewMode === 'lobby') {
+    if (viewMode === 'lobby' || getSessionUi().activeSheet === 'settings') {
       renderActivePage();
     }
   });

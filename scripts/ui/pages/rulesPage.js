@@ -6,24 +6,23 @@ export function renderRulesPage() {
   const lang = getSettings().language;
   const sections = (I18N[lang] || I18N.ru).rulesSections;
 
-  const wrapper = document.createElement('div');
-  wrapper.className = 'modal-content-stack';
-
-  const rulesArticle = document.createElement('article');
-  rulesArticle.className = 'rules-article';
+  const rulesGrid = document.createElement('article');
+  rulesGrid.className = 'rules-grid';
 
   sections.forEach((sec, idx) => {
-    const block = document.createElement('section');
-    block.className = 'rules-block';
-    block.innerHTML = `
-      <h3 class="rules-heading">${idx + 1}. ${escapeHtml(sec.title)}</h3>
+    const card = document.createElement('section');
+    card.className = 'rules-card';
+    card.innerHTML = `
+      <div class="rules-card-head">
+        <span class="rules-step-num tabular-nums">${idx + 1}</span>
+        <h3 class="rules-heading">${escapeHtml(sec.title)}</h3>
+      </div>
       <ul class="rules-list">
         ${sec.items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
       </ul>
     `;
-    rulesArticle.appendChild(block);
+    rulesGrid.appendChild(card);
   });
 
-  wrapper.appendChild(rulesArticle);
-  return wrapper;
+  return rulesGrid;
 }

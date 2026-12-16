@@ -1,6 +1,7 @@
 import { getDeckStats, resetDeckHistory } from '../../core/deckHistory.js';
 import {
   abandonGame,
+  closeSheetModal,
   getGame,
   getSessionUi,
   getSettings,
@@ -36,73 +37,104 @@ export function renderSettingsPage() {
   const wakeSupported = isWakeLockSupported();
   const pwa = getPwaStatus();
   const activeTab = ui.settingsTab === 'rules' ? 'rules' : 'settings';
+  const pageTitle = activeTab === 'rules' ? t(lang, 'rulesTitle') : t(lang, 'settingsTitle');
 
-  const wrapper = document.createElement('div');
-  wrapper.className = 'modal-content-stack';
+  const shell = document.createElement('section');
+  shell.className = 'screen-shell settings-fullscreen-shell';
 
-  // Segmented tabs inside Settings sheet: Settings | Rules
-  const tabsBar = document.createElement('div');
-  tabsBar.className = 'segmented settings-tabs';
-  tabsBar.setAttribute('role', 'tablist');
-  tabsBar.innerHTML = `
-    <button type="button" class="seg-btn tab-settings-btn ${activeTab === 'settings' ? 'is-active' : ''}" role="tab" aria-selected="${activeTab === 'settings'}">
-      ${ICONS.sliders}<span>${escapeHtml(t(lang, 'tabSettings'))}</span>
-    </button>
-    <button type="button" class="seg-btn tab-rules-btn ${activeTab === 'rules' ? 'is-active' : ''}" role="tab" aria-selected="${activeTab === 'rules'}">
-      ${ICONS.book}<span>${escapeHtml(t(lang, 'tabRules'))}</span>
-    </button>
+  // Pinned Full-Screen Header with Visible Title, Close button, and Settings | Rules Tabs
+  const header = document.createElement('div');
+  header.className = 'screen-header settings-screen-header';
+  header.innerHTML = `
+    <div class="screen-header-row settings-header-row">
+      <div class="header-title-block">
+        <h2 class="page-title settings-page-title">${escapeHtml(pageTitle)}</h2>
+      </div>
+      <button
+        type="button"
+        class="icon-btn icon-btn-sm settings-close-btn"
+        aria-label="${escapeHtml(t(lang, 'close'))}"
+        title="${escapeHtml(t(lang, 'close'))}"
+      >
+        ${ICONS.close}
+      </button>
+    </div>
+
+    <div class="segmented settings-tabs" role="tablist">
+      <button type="button" class="seg-btn tab-settings-btn ${activeTab === 'settings' ? 'is-active' : ''}" role="tab" aria-selected="${activeTab === 'settings'}">
+        ${ICONS.sliders}<span>${escapeHtml(t(lang, 'tabSettings'))}</span>
+      </button>
+      <button type="button" class="seg-btn tab-rules-btn ${activeTab === 'rules' ? 'is-active' : ''}" role="tab" aria-selected="${activeTab === 'rules'}">
+        ${ICONS.book}<span>${escapeHtml(t(lang, 'tabRules'))}</span>
+      </button>
+    </div>
   `;
-  tabsBar.querySelector('.tab-settings-btn').addEventListener('click', () => {
+
+  header.querySelector('.settings-close-btn').addEventListener('click', () => {
+    playClick();
+    closeSheetModal();
+  });
+
+  header.querySelector('.tab-settings-btn').addEventListener('click', () => {
     playClick();
     setSettingsTab('settings');
   });
-  tabsBar.querySelector('.tab-rules-btn').addEventListener('click', () => {
+
+  header.querySelector('.tab-rules-btn').addEventListener('click', () => {
     playClick();
     setSettingsTab('rules');
   });
-  wrapper.appendChild(tabsBar);
+
+  shell.appendChild(header);
+
+  const body = document.createElement('div');
+  body.className = 'screen-body settings-screen-body';
 
   if (activeTab === 'rules') {
-    wrapper.appendChild(renderRulesPage());
-    return wrapper;
+    body.appendChild(renderRulesPage());
+    shell.appendChild(body);
+    return shell;
   }
 
-  // General Preferences
-  const prefsCard = document.createElement('section');
-  prefsCard.className = 'settings-group';
-  prefsCard.innerHTML = `
-    <div class="settings-list">
-      <div class="setting-row">
-        <span class="field-label">${escapeHtml(t(lang, 'settingTheme'))}</span>
-        <div class="segmented" role="group" aria-label="${escapeHtml(t(lang, 'settingTheme'))}">
-          <button type="button" class="seg-btn theme-light-btn ${settings.theme === 'light' ? 'is-active' : ''}">${escapeHtml(t(lang, 'themeLight'))}</button>
-          <button type="button" class="seg-btn theme-dark-btn ${settings.theme === 'dark' ? 'is-active' : ''}">${escapeHtml(t(lang, 'themeDark'))}</button>
-        </div>
-      </div>
+  const grid = document.createElement('div');
+  grid.className = 'settings-cards-grid';
 
-      <div class="setting-row setting-row-inline">
+  // 1. Compact Preferences Card (Theme + 2-col Sound/Haptics + Wake Lock)
+  const prefsCard = document.createElement('section');
+  prefsCard.className = 'settings-card';
+  prefsCard.innerHTML = `
+    <div class="setting-row setting-row-compact-theme">
+      <span class="field-label">${escapeHtml(t(lang, 'settingTheme'))}</span>
+      <div class="segmented segmented-compact" role="group" aria-label="${escapeHtml(t(lang, 'settingTheme'))}">
+        <button type="button" class="seg-btn theme-light-btn ${settings.theme === 'light' ? 'is-active' : ''}">${escapeHtml(t(lang, 'themeLight'))}</button>
+        <button type="button" class="seg-btn theme-dark-btn ${settings.theme === 'dark' ? 'is-active' : ''}">${escapeHtml(t(lang, 'themeDark'))}</button>
+      </div>
+    </div>
+
+    <div class="settings-toggles-pair">
+      <div class="toggle-tile">
         <span class="field-label">${escapeHtml(t(lang, 'settingSound'))}</span>
         <button type="button" class="switch sound-switch ${settings.sound ? 'is-on' : ''}" role="switch" aria-checked="${settings.sound}">
           <span class="switch-thumb"></span>
         </button>
       </div>
 
-      <div class="setting-row setting-row-inline">
+      <div class="toggle-tile">
         <span class="field-label">${escapeHtml(t(lang, 'settingVibration'))}</span>
         <button type="button" class="switch vib-switch ${settings.vibration ? 'is-on' : ''}" role="switch" aria-checked="${settings.vibration}">
           <span class="switch-thumb"></span>
         </button>
       </div>
+    </div>
 
-      <div class="setting-row setting-row-inline">
-        <div class="setting-copy">
-          <span class="field-label">${escapeHtml(t(lang, 'settingWakeLock'))}</span>
-          <p class="field-desc">${escapeHtml(wakeSupported ? t(lang, 'wakeLockActiveNote') : t(lang, 'wakeLockUnsupported'))}</p>
-        </div>
-        <button type="button" class="switch wake-switch ${settings.wakeLock ? 'is-on' : ''}" role="switch" aria-checked="${settings.wakeLock}" ${wakeSupported ? '' : 'disabled'}>
-          <span class="switch-thumb"></span>
-        </button>
+    <div class="setting-row setting-row-inline setting-row-compact">
+      <div class="setting-copy">
+        <span class="field-label">${escapeHtml(t(lang, 'settingWakeLock'))}</span>
+        <p class="field-desc">${escapeHtml(wakeSupported ? t(lang, 'wakeLockActiveNote') : t(lang, 'wakeLockUnsupported'))}</p>
       </div>
+      <button type="button" class="switch wake-switch ${settings.wakeLock ? 'is-on' : ''}" role="switch" aria-checked="${settings.wakeLock}" ${wakeSupported ? '' : 'disabled'}>
+        <span class="switch-thumb"></span>
+      </button>
     </div>
   `;
 
@@ -134,17 +166,22 @@ export function renderSettingsPage() {
     applyAndSave({ wakeLock: !settings.wakeLock });
   });
 
-  wrapper.appendChild(prefsCard);
+  grid.appendChild(prefsCard);
 
-  // Deck History Management (no-repeat words & questions)
+  // 2. Compact Deck History Card (side-by-side meters + inline reshuffle button)
   const deckCard = document.createElement('section');
-  deckCard.className = 'modal-subsection';
+  deckCard.className = 'settings-card';
   const objPct = Math.round((stats.objectsUsed / stats.objectsTotal) * 100);
   const qPct = Math.round((stats.questionsUsed / stats.questionsTotal) * 100);
   deckCard.innerHTML = `
-    <h3 class="section-title">${escapeHtml(t(lang, 'settingDeckSection'))}</h3>
-    <p class="body-copy">${escapeHtml(t(lang, 'settingDeckDesc'))}</p>
-    <div class="deck-meters">
+    <div class="settings-card-head">
+      <h3 class="section-title">${escapeHtml(t(lang, 'settingDeckSection'))}</h3>
+      <button type="button" class="btn btn-secondary btn-sm reset-decks-btn">
+        ${ICONS.refresh}<span>${escapeHtml(t(lang, 'resetDeckHistoryBtn'))}</span>
+      </button>
+    </div>
+    <p class="compact-hint">${escapeHtml(t(lang, 'settingDeckDesc'))}</p>
+    <div class="deck-meters deck-meters-pair">
       <div class="deck-meter">
         <div class="deck-meter-head tabular-nums">
           <span>${escapeHtml(t(lang, 'objectDeckStat', { used: stats.objectsUsed, total: stats.objectsTotal }))}</span>
@@ -159,9 +196,6 @@ export function renderSettingsPage() {
         </div>
         <div class="meter-track"><div class="meter-bar" style="transform: scaleX(${qPct / 100})"></div></div>
       </div>
-    </div>
-    <div class="action-stack">
-      <button type="button" class="btn btn-secondary reset-decks-btn">${ICONS.refresh}<span>${escapeHtml(t(lang, 'resetDeckHistoryBtn'))}</span></button>
     </div>
   `;
 
@@ -179,18 +213,18 @@ export function renderSettingsPage() {
       },
     });
   });
-  wrapper.appendChild(deckCard);
+  grid.appendChild(deckCard);
 
-  // App Offline / PWA Install & Reinstall Preserving Saves
+  // 3. Offline PWA Install, Save-Preserving Reinstall & Active Match Delete Card
   const appCard = document.createElement('section');
-  appCard.className = 'modal-subsection';
+  appCard.className = 'settings-card settings-card-full';
   appCard.innerHTML = `
     <h3 class="section-title">${escapeHtml(t(lang, 'settingAppSection'))}</h3>
-    <p class="body-copy">${escapeHtml(t(lang, 'settingAppDesc'))}</p>
-    <div class="action-stack app-maint-actions"></div>
+    <p class="compact-hint">${escapeHtml(t(lang, 'settingAppDesc'))}</p>
+    <div class="settings-maint-actions"></div>
   `;
 
-  const maintActions = appCard.querySelector('.app-maint-actions');
+  const maintActions = appCard.querySelector('.settings-maint-actions');
 
   if (!pwa.isInstalled) {
     if (pwa.canInstallPrompt) {
@@ -260,6 +294,8 @@ export function renderSettingsPage() {
     maintActions.appendChild(deleteGameBtn);
   }
 
-  wrapper.appendChild(appCard);
-  return wrapper;
+  grid.appendChild(appCard);
+  body.appendChild(grid);
+  shell.appendChild(body);
+  return shell;
 }
