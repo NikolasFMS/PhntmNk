@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#14161E"/>
+  <!-- Sun Rays (Left) -->
+  <g stroke="#E3AE52" stroke-width="1.7" stroke-linecap="round" opacity="0.92">
+    <line x1="25" y1="22" x2="21" y2="14"/>
+    <line x1="23" y1="25" x2="15" y2="19"/>
+    <line x1="22" y1="29" x2="12" y2="27"/>
+    <line x1="22.5" y1="33" x2="13.5" y2="35.5"/>
+    <line x1="24" y1="36.5" x2="17" y2="41.5"/>
+  </g>
+  <path d="M26 23.5A6.5 6.5 0 0 0 26 36.5" fill="#E3AE52" fill-opacity="0.22" stroke="#E3AE52" stroke-width="1.5"/>
+  <!-- Crescent Moon (Right) -->
+  <path d="M40.5 18.5A10.5 10.5 0 1 0 51.5 31.8A8 8 0 1 1 40.5 18.5Z" fill="#9BB0F8" fill-opacity="0.9"/>
+  <path d="M44.5 23.2l.8 1.8 1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8.8-1.8z" fill="#DCE4FF"/>
+  <!-- Fountain Pen Nib (Center) -->
+  <path d="M32 13L41 31L36.5 47H27.5L23 31L32 13Z" fill="url(#nibGrad)" stroke="#F4CF7B" stroke-width="1.2" stroke-linejoin="round"/>
+  <line x1="32" y1="13" x2="32" y2="28.5" stroke="#14161E" stroke-width="1.6"/>
+  <!-- All-Seeing Eye Keyhole -->
+  <circle cx="32" cy="32.5" r="4.2" fill="#14161E"/>
+  <path d="M29.2 32.5C30.2 31 33.8 31 34.8 32.5C33.8 34 30.2 34 29.2 32.5Z" stroke="#F4CF7B" stroke-width="1.15" fill="none"/>
+  <circle cx="32" cy="32.5" r="1.15" fill="#F4CF7B"/>
+  <path d="M30.5 36.2L29.6 42H34.4L33.5 36.2Z" fill="#14161E"/>
+  <!-- Nib Base Collar -->
+  <rect x="25.5" y="47" width="13" height="3.2" rx="1.6" fill="#D59D3C"/>
+  <path d="M27.2 50.2H36.8L37.8 54H26.2L27.2 50.2Z" fill="#9D6F22"/>
+  <defs>
+    <linearGradient id="nibGrad" x1="23" y1="13" x2="41" y2="47" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F6D585"/>
+      <stop offset="0.55" stop-color="#D79E3B"/>
+      <stop offset="1" stop-color="#9A6B1F"/>
+    </linearGradient>
+  </defs>
+</svg>

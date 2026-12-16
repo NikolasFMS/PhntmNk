@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Phantom Ink Assistant</title>
+  <meta name="description" content="Цифровой помощник для настольной игры Призрачные чернила (Phantom Ink).">
+  <meta property="og:title" content="Phantom Ink Assistant">
+  <meta property="og:description" content="Мобильный помощник для настольной игры Призрачные чернила (Phantom Ink) с автономной работой.">
+
+  <meta name="theme-color" content="#f4eee2">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Phantom Ink">
+  <meta name="format-detection" content="telephone=no">
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./ico/icon.svg">
+  <link rel="icon" href="./ico/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="./ico/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/styles.css">
+
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('phantom_ink_assistant_v2:settings');
+        if (raw) {
+          var s = JSON.parse(raw);
+          if (s && (s.theme === 'dark' || s.theme === 'light')) {
+            document.documentElement.setAttribute('data-theme', s.theme);
+            var tm = document.querySelector('meta[name="theme-color"]');
+            if (tm) tm.setAttribute('content', s.theme === 'dark' ? '#121318' : '#f4eee2');
+          }
+          if (s && (s.language === 'ru' || s.language === 'en')) {
+            document.documentElement.lang = s.language;
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+
+<body>
+  <audio id="clickSound" preload="auto">
+    <source src="./audio/click.mp3" type="audio/mpeg">
+  </audio>
+
+  <header id="app-header" class="app-header"></header>
+  <div id="offline-bar" class="offline-bar" hidden></div>
+
+  <main id="app-main" class="app-main" aria-live="polite"></main>
+
+  <div id="sheet-modal-root"></div>
+  <div id="peek-modal-root"></div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./scripts/app.js"></script>
+</body>
+
+</html>
